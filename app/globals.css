@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 248 247 242;       /* warm off-white */
+  --color-fg: 15 23 30;          /* near-black */
+  --color-card: 255 255 255;
+  --color-border: 226 229 224;
+  --color-muted: 100 110 105;
+  --color-brand: 13 110 100;     /* deep teal */
+  --color-brand-light: 20 150 135;
+  --color-accent: 217 119 6;     /* warm amber */
+}
+
+.dark {
+  --color-bg: 8 15 15;           /* deep teal-black */
+  --color-fg: 226 232 228;
+  --color-card: 17 27 27;
+  --color-border: 34 46 45;
+  --color-muted: 148 163 158;
+  --color-brand: 45 212 191;     /* bright teal */
+  --color-brand-light: 94 234 212;
+  --color-accent: 251 191 36;    /* bright amber */
+}
+
+body {
+  @apply bg-bg text-fg transition-colors duration-300;
+}
