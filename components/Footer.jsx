@@ -5,18 +5,18 @@ export default function Footer() {
         <div>
           <p className="font-serif text-xl text-white dark:text-[#06110f]">All Tax Accountants</p>
           <p className="mt-3 text-sm text-teal-100/80 dark:text-[#06110f]/80">
-            Chartered accountants based in Milton Keynes, serving individuals
-            and small businesses across the UK.
+            Professional accounting, tax and payroll support for individuals,
+            self-employed professionals and businesses across the UK.
           </p>
         </div>
         <div>
           <p className="mb-3 text-sm font-semibold text-white dark:text-[#06110f]">Services</p>
           <ul className="space-y-2 text-sm text-teal-100/80 dark:text-[#06110f]/80">
-            <li>Self-Assessment</li>
-            <li>Bookkeeping</li>
-            <li>Payroll</li>
-            <li>Company Accounts</li>
-            <li>VAT Returns</li>
+            <li>Taxation services</li>
+            <li>Accounting & bookkeeping</li>
+            <li>Payroll processing</li>
+            <li>Company formation</li>
+            <li>VAT & CIS support</li>
           </ul>
         </div>
         <div>

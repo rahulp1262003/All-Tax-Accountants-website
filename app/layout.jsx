@@ -2,6 +2,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { Fraunces, Inter } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -11,8 +12,8 @@ const fraunces = Fraunces({
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata = {
-  title: "All Tax Accountants | Milton Keynes",
-  description: "5* Rated & Great Value Accountants — Tax, Bookkeeping & Payroll",
+  title: "Reva Accounting and Payroll | UK",
+  description: "Professional accounting, tax and payroll support across the UK.",
   icons: { icon: [] },
 };
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider>
+          <SmoothScroll />
           <Toaster position="top-right" />
           {children}
         </ThemeProvider>
