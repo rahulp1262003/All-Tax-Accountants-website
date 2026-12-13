@@ -24,23 +24,29 @@ export default function Navbar() {
       className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-1.5 sm:gap-2" onClick={() => setOpen(false)}>
-          <span className="font-serif text-base font-semibold tracking-tight text-fg sm:text-xl">
+        <Link
+          href="/"
+          className="min-w-0 max-w-[12rem] sm:max-w-none"
+          onClick={() => setOpen(false)}
+        >
+          <span className="block break-words font-serif text-sm font-semibold leading-tight tracking-tight text-fg sm:text-xl">
             Reva Accounting & Payroll
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+        <nav className="hidden shrink-0 items-center gap-4 text-xs font-medium text-muted lg:gap-6 lg:text-sm md:flex">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-brand">{l.label}</a>
+            <a key={l.href} href={l.href} className="hover:text-brand">
+              {l.label}
+            </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <ThemeToggle />
           <Link
             href="/register"
-            className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-light sm:block dark:text-[#06110f]"
+            className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-light lg:block dark:text-[#06110f]"
           >
             Get Started
           </Link>

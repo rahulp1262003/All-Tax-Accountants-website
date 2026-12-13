@@ -3,25 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: 248 247 242;       /* warm off-white */
-  --color-fg: 15 23 30;          /* near-black */
+  --color-bg: 250 250 248;
+  /* warm off-white */
+  --color-fg: 31 41 36;
+  /* soft charcoal */
   --color-card: 255 255 255;
-  --color-border: 226 229 224;
-  --color-muted: 100 110 105;
-  --color-brand: 13 110 100;     /* deep teal */
-  --color-brand-light: 20 150 135;
-  --color-accent: 217 119 6;     /* warm amber */
+  --color-border: 226 227 220;
+  --color-muted: 100 110 103;
+  --color-brand: 35 107 81;
+  /* forest green */
+  --color-brand-light: 29 125 91;
+  --color-accent: 181 105 76;
+  /* restrained terracotta */
 }
 
 .dark {
-  --color-bg: 8 15 15;           /* deep teal-black */
-  --color-fg: 226 232 228;
-  --color-card: 17 27 27;
-  --color-border: 34 46 45;
-  --color-muted: 148 163 158;
-  --color-brand: 45 212 191;     /* bright teal */
-  --color-brand-light: 94 234 212;
-  --color-accent: 251 191 36;    /* bright amber */
+  --color-bg: 9 9 11;
+  /* near-black */
+  --color-fg: 245 245 240;
+  --color-card: 23 25 26;
+  /* layered charcoal surface */
+  --color-border: 49 52 50;
+  --color-muted: 177 184 178;
+  --color-brand: 16 185 129;
+  /* emerald interactive color */
+  --color-brand-light: 52 211 153;
+  --color-accent: 224 151 119;
+  /* soft clay accent */
 }
 
 body {

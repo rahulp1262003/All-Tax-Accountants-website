@@ -89,8 +89,8 @@ export default function Home() {
       <Navbar />
 
       <main>
-        <section className="relative overflow-hidden border-b border-border bg-[#fbf1ef] dark:bg-[#211a19]">
-          <div className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 md:pt-32">
+        <section className="relative overflow-hidden border-b border-border bg-[#F1F2EC] dark:bg-[#111815]">
+          <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 md:pt-32">
             <div className="max-w-3xl">
               <p className="inline-flex rounded-full bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand shadow-sm dark:bg-black/20">
                 Accounting · Tax · Payroll
@@ -108,23 +108,26 @@ export default function Home() {
                 obligations and running your business easier through reliable,
                 professional and efficient support.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href="#quote"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
                 >
                   Request a payroll quote <ArrowRight size={16} />
                 </a>
                 <a
                   href="#services"
-                  className="rounded-full border border-border bg-white/70 px-6 py-3 text-sm font-semibold text-fg transition hover:border-brand/50 dark:bg-black/10"
+                  className="rounded-full border border-border bg-white/70 px-6 py-3 text-center text-sm font-semibold text-fg transition hover:border-brand/50 dark:bg-black/10"
                 >
                   Explore our services
                 </a>
               </div>
             </div>
           </div>
-          <div className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full border-[40px] border-white/40 dark:border-white/5" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 -right-10 z-0 h-40 w-40 rounded-full border-[22px] border-white/40 sm:-bottom-14 sm:-right-14 sm:h-52 sm:w-52 sm:border-[30px] lg:-bottom-20 lg:-right-20 lg:h-72 lg:w-72 lg:border-[40px] dark:border-white/5"
+          />
         </section>
 
         <section
@@ -277,7 +280,7 @@ export default function Home() {
 
         <section
           id="quote"
-          className="border-y border-border bg-[#fbf1ef] px-4 py-16 dark:bg-[#211a19] sm:px-6 sm:py-24"
+          className="border-y border-border bg-[#F1F2EC] px-4 py-16 dark:bg-[#111815] sm:px-6 sm:py-24"
         >
           <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.8fr_1.2fr]">
             <div>
@@ -304,7 +307,7 @@ export default function Home() {
             </div>
             <form
               onSubmit={requestQuote}
-              className="grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:grid-cols-2 sm:p-8"
+              className="grid min-w-0 gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:grid-cols-2 sm:p-8"
             >
               <label className="text-sm font-medium text-fg">
                 Your name
