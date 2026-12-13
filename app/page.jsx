@@ -11,20 +11,43 @@ const groups = [
   {
     number: "01",
     title: "Taxation services",
-    intro: "Clear guidance to help you understand and manage your UK tax responsibilities.",
-    services: ["Making Tax Digital (MTD)", "Self Assessment Tax Returns", "VAT Services", "Corporation Tax", "Capital Gains Tax on UK Property", "Trust and Estate Tax Returns", "PAYE & Construction Industry Scheme (CIS)"],
+    intro:
+      "Clear guidance to help you understand and manage your UK tax responsibilities.",
+    services: [
+      "Making Tax Digital (MTD)",
+      "Self Assessment Tax Returns",
+      "VAT Services",
+      "Corporation Tax",
+      "Capital Gains Tax on UK Property",
+      "Trust and Estate Tax Returns",
+      "PAYE & Construction Industry Scheme (CIS)",
+    ],
   },
   {
     number: "02",
     title: "Accounting & business",
-    intro: "Practical support to keep your business organised, accurate and compliant.",
-    services: ["Self-Employed Accounting", "Bookkeeping Services", "Year-End Accounts", "Company Accounts", "Company Formation"],
+    intro:
+      "Practical support to keep your business organised, accurate and compliant.",
+    services: [
+      "Self-Employed Accounting",
+      "Bookkeeping Services",
+      "Year-End Accounts",
+      "Company Accounts",
+      "Company Formation",
+    ],
   },
   {
     number: "03",
     title: "Payroll services",
-    intro: "Reliable payroll administration that gives you more time to run your business.",
-    services: ["Payroll Processing", "Pension Auto-Enrolment", "CIS Payroll Services", "Payroll Outsourcing", "New Employer Payroll Setup"],
+    intro:
+      "Reliable payroll administration that gives you more time to run your business.",
+    services: [
+      "Payroll Processing",
+      "Pension Auto-Enrolment",
+      "CIS Payroll Services",
+      "Payroll Outsourcing",
+      "New Employer Payroll Setup",
+    ],
   },
 ];
 
@@ -69,57 +92,157 @@ export default function Home() {
         <section className="relative overflow-hidden border-b border-border bg-[#fbf1ef] dark:bg-[#211a19]">
           <div className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 md:pt-32">
             <div className="max-w-3xl">
-              <p className="inline-flex rounded-full bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand shadow-sm dark:bg-black/20">Accounting · Tax · Payroll</p>
-              <h1 className="mt-6 font-serif text-4xl leading-tight text-fg sm:text-5xl md:text-6xl">Professional support for your finances and your business.</h1>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">We provide a comprehensive range of accounting, taxation and payroll services to individuals, self-employed professionals, landlords and businesses across the UK.</p>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Our aim is to make managing your finances, meeting tax obligations and running your business easier through reliable, professional and efficient support.</p>
+              <p className="inline-flex rounded-full bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand shadow-sm dark:bg-black/20">
+                Accounting · Tax · Payroll
+              </p>
+              <h1 className="mt-6 font-serif text-4xl leading-tight text-fg sm:text-5xl md:text-6xl">
+                Professional support for your finances and your business.
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+                We provide a comprehensive range of accounting, taxation and
+                payroll services to individuals, self-employed professionals,
+                landlords and businesses across the UK.
+              </p>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+                Our aim is to make managing your finances, meeting tax
+                obligations and running your business easier through reliable,
+                professional and efficient support.
+              </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]">Request a payroll quote <ArrowRight size={16} /></a>
-                <a href="#services" className="rounded-full border border-border bg-white/70 px-6 py-3 text-sm font-semibold text-fg transition hover:border-brand/50 dark:bg-black/10">Explore our services</a>
+                <a
+                  href="#quote"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
+                >
+                  Request a payroll quote <ArrowRight size={16} />
+                </a>
+                <a
+                  href="#services"
+                  className="rounded-full border border-border bg-white/70 px-6 py-3 text-sm font-semibold text-fg transition hover:border-brand/50 dark:bg-black/10"
+                >
+                  Explore our services
+                </a>
               </div>
             </div>
           </div>
           <div className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full border-[40px] border-white/40 dark:border-white/5" />
         </section>
 
-        <section id="services" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <section
+          id="services"
+          className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+        >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Our services</p>
-            <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">The right support, all in one place.</h2>
-            <p className="mt-4 leading-7 text-muted">From your first tax return to the day-to-day running of a growing company, we can help you stay on top of the details.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+              Our services
+            </p>
+            <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+              The right support, all in one place.
+            </h2>
+            <p className="mt-4 leading-7 text-muted">
+              From your first tax return to the day-to-day running of a growing
+              company, we can help you stay on top of the details.
+            </p>
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {groups.map((group) => (
-              <article key={group.number} className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-7">
-                <span className="font-mono text-xs text-brand">{group.number} / SERVICES</span>
-                <h3 className="mt-4 font-serif text-2xl text-fg">{group.title}</h3>
-                <p className="mt-3 min-h-[3rem] text-sm leading-6 text-muted">{group.intro}</p>
+              <article
+                key={group.number}
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-7"
+              >
+                <span className="font-mono text-xs text-brand">
+                  {group.number} / SERVICES
+                </span>
+                <h3 className="mt-4 font-serif text-2xl text-fg">
+                  {group.title}
+                </h3>
+                <p className="mt-3 min-h-[3rem] text-sm leading-6 text-muted">
+                  {group.intro}
+                </p>
                 <ul className="mt-6 divide-y divide-border">
-                  {group.services.map((service) => <li key={service} className="flex gap-3 py-3 text-sm leading-5 text-fg"><Check size={17} className="mt-0.5 shrink-0 text-brand" />{service}</li>)}
+                  {group.services.map((service) => (
+                    <li
+                      key={service}
+                      className="flex gap-3 py-3 text-sm leading-5 text-fg"
+                    >
+                      <Check size={17} className="mt-0.5 shrink-0 text-brand" />
+                      {service}
+                    </li>
+                  ))}
                 </ul>
-                {group.number === "03" && <a href="#quote" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">Get a payroll quote <ArrowRight size={15} /></a>}
+                {group.number === "03" && (
+                  <a
+                    href="#quote"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
+                  >
+                    Get a payroll quote <ArrowRight size={15} />
+                  </a>
+                )}
               </article>
             ))}
           </div>
         </section>
 
-        <section id="pricing" className="border-y border-border bg-card px-4 py-16 sm:px-6 sm:py-20">
+        <section
+          id="pricing"
+          className="border-y border-border bg-card px-4 py-16 sm:px-6 sm:py-20"
+        >
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Straightforward payroll</p>
-              <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">Payroll that works around your business.</h2>
-              <p className="mt-4 leading-7 text-muted">Tell us what you need and we’ll put together a clear, no-obligation quote for your team.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+                Straightforward payroll
+              </p>
+              <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+                Payroll that works around your business.
+              </h2>
+              <p className="mt-4 leading-7 text-muted">
+                Tell us what you need and we’ll put together a clear,
+                no-obligation quote for your team.
+              </p>
             </div>
             <div className="mt-10 rounded-3xl border border-border bg-bg p-6 shadow-[0_12px_45px_rgba(20,30,35,0.08)] sm:p-10">
               <div className="grid gap-10 md:grid-cols-2">
                 <ul className="divide-y divide-border">
-                  {["Weekly and fortnightly payroll available", "Monthly and four-weekly payroll available", "No setup fees", "No exit fees"].map((item) => <li key={item} className="flex gap-3 py-4 text-sm sm:text-base"><Check className="mt-0.5 shrink-0 text-brand" size={20} />{item}</li>)}
+                  {[
+                    "Weekly and fortnightly payroll available",
+                    "Monthly and four-weekly payroll available",
+                    "No setup fees",
+                    "No exit fees",
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 py-4 text-sm sm:text-base"
+                    >
+                      <Check className="mt-0.5 shrink-0 text-brand" size={20} />
+                      {item}
+                    </li>
+                  ))}
                 </ul>
                 <div>
                   <ul className="divide-y divide-border">
-                  {["No long-term contract", "Pension auto-enrolment support", "Payslips and payroll administration", "Clear payment amounts and payroll deadlines"].map((item) => <li key={item} className="flex gap-3 py-4 text-sm sm:text-base"><Check className="mt-0.5 shrink-0 text-brand" size={20} />{item}</li>)}
+                    {[
+                      "No long-term contract",
+                      "Pension auto-enrolment support",
+                      "Payslips and payroll administration",
+                      "Clear payment amounts and payroll deadlines",
+                    ].map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-3 py-4 text-sm sm:text-base"
+                      >
+                        <Check
+                          className="mt-0.5 shrink-0 text-brand"
+                          size={20}
+                        />
+                        {item}
+                      </li>
+                    ))}
                   </ul>
-                  <a href="#quote" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]">Request a quote <ArrowRight size={16} /></a>
+                  <a
+                    href="#quote"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
+                  >
+                    Request a quote <ArrowRight size={16} />
+                  </a>
                 </div>
               </div>
             </div>
@@ -128,33 +251,154 @@ export default function Home() {
 
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Why choose us</p>
-            <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">Good advice. Less to worry about.</h2>
-            <p className="mt-4 leading-7 text-muted">Whether you’re an individual, sole trader or limited company, get dependable help with the numbers and the rules.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+              Why choose us
+            </p>
+            <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+              Good advice. Less to worry about.
+            </h2>
+            <p className="mt-4 leading-7 text-muted">
+              Whether you’re an individual, sole trader or limited company, get
+              dependable help with the numbers and the rules.
+            </p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
-            {benefits.map((benefit) => <li key={benefit} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm leading-6 text-fg"><Check className="mt-0.5 shrink-0 text-brand" size={18} />{benefit}</li>)}
+            {benefits.map((benefit) => (
+              <li
+                key={benefit}
+                className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm leading-6 text-fg"
+              >
+                <Check className="mt-0.5 shrink-0 text-brand" size={18} />
+                {benefit}
+              </li>
+            ))}
           </ul>
         </section>
 
-        <section id="quote" className="border-y border-border bg-[#fbf1ef] px-4 py-16 dark:bg-[#211a19] sm:px-6 sm:py-24">
+        <section
+          id="quote"
+          className="border-y border-border bg-[#fbf1ef] px-4 py-16 dark:bg-[#211a19] sm:px-6 sm:py-24"
+        >
           <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">No obligation quote</p>
-              <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">Let’s talk about your payroll.</h2>
-              <p className="mt-4 leading-7 text-muted">Share a few details and we’ll get back to you with a quote tailored to your business.</p>
-              <div className="mt-7 space-y-3 text-sm text-muted"><p className="flex items-center gap-3"><Mail size={17} className="text-brand" />hello@all-tax.co.uk</p><p className="flex items-center gap-3"><Phone size={17} className="text-brand" />01908 000 000</p></div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+                No obligation quote
+              </p>
+              <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+                Let’s talk about your payroll.
+              </h2>
+              <p className="mt-4 leading-7 text-muted">
+                Share a few details and we’ll get back to you with a quote
+                tailored to your business.
+              </p>
+              <div className="mt-7 space-y-3 text-sm text-muted">
+                <p className="flex items-center gap-3">
+                  <Mail size={17} className="text-brand" />
+                  hello@all-tax.co.uk
+                </p>
+                <p className="flex items-center gap-3">
+                  <Phone size={17} className="text-brand" />
+                  01908 000 000
+                </p>
+              </div>
             </div>
-            <form onSubmit={requestQuote} className="grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:grid-cols-2 sm:p-8">
-              <label className="text-sm font-medium text-fg">Your name<input required name="name" autoComplete="name" className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand" placeholder="Name" /></label>
-              <label className="text-sm font-medium text-fg">Email address<input required type="email" name="email" autoComplete="email" className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand" placeholder="you@business.co.uk" /></label>
-              <label className="text-sm font-medium text-fg">Phone number<input name="phone" type="tel" autoComplete="tel" className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand" placeholder="Optional" /></label>
-              <label className="text-sm font-medium text-fg">Business name<input name="business" autoComplete="organization" className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand" placeholder="Optional" /></label>
-              <label className="text-sm font-medium text-fg">Number of employees<select name="employees" defaultValue="" className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"><option value="" disabled>Select range</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26+</option></select></label>
-              <label className="text-sm font-medium text-fg">Pay frequency<select name="frequency" defaultValue="" className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"><option value="" disabled>Select frequency</option><option>Weekly</option><option>Fortnightly</option><option>Four-weekly</option><option>Monthly</option><option>Not sure yet</option></select></label>
-              <label className="text-sm font-medium text-fg sm:col-span-2">Anything else we should know?<textarea name="message" rows={3} className="mt-2 w-full resize-y rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand" placeholder="Tell us what you need help with" /></label>
-              <button disabled={sending} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light disabled:opacity-60 dark:text-[#06110f] sm:col-span-2 sm:justify-self-start">Request my quote <ArrowRight size={16} /></button>
-              <p className="text-xs leading-5 text-muted sm:col-span-2">Submitting opens an email to our team with your details, ready for you to send.</p>
+            <form
+              onSubmit={requestQuote}
+              className="grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:grid-cols-2 sm:p-8"
+            >
+              <label className="text-sm font-medium text-fg">
+                Your name
+                <input
+                  required
+                  name="name"
+                  autoComplete="name"
+                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                  placeholder="Name"
+                />
+              </label>
+              <label className="text-sm font-medium text-fg">
+                Email address
+                <input
+                  required
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                  placeholder="you@business.co.uk"
+                />
+              </label>
+              <label className="text-sm font-medium text-fg">
+                Phone number
+                <input
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                  placeholder="Optional"
+                />
+              </label>
+              <label className="text-sm font-medium text-fg">
+                Business name
+                <input
+                  name="business"
+                  autoComplete="organization"
+                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                  placeholder="Optional"
+                />
+              </label>
+              <label className="text-sm font-medium text-fg">
+                Number of employees
+                <select
+                  name="employees"
+                  defaultValue=""
+                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                >
+                  <option value="" disabled>
+                    Select range
+                  </option>
+                  <option>1</option>
+                  <option>2–5</option>
+                  <option>6–10</option>
+                  <option>11–25</option>
+                  <option>26+</option>
+                </select>
+              </label>
+              <label className="text-sm font-medium text-fg">
+                Pay frequency
+                <select
+                  name="frequency"
+                  defaultValue=""
+                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                >
+                  <option value="" disabled>
+                    Select frequency
+                  </option>
+                  <option>Weekly</option>
+                  <option>Fortnightly</option>
+                  <option>Four-weekly</option>
+                  <option>Monthly</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+              <label className="text-sm font-medium text-fg sm:col-span-2">
+                Anything else we should know?
+                <textarea
+                  name="message"
+                  rows={3}
+                  className="mt-2 w-full resize-y rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                  placeholder="Tell us what you need help with"
+                />
+              </label>
+              <button
+                disabled={sending}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light disabled:opacity-60 dark:text-[#06110f] sm:col-span-2 sm:justify-self-start"
+              >
+                Request my quote <ArrowRight size={16} />
+              </button>
+              <p className="text-xs leading-5 text-muted sm:col-span-2">
+                Submitting opens an email to our team with your details, ready
+                for you to send.
+              </p>
             </form>
           </div>
         </section>
