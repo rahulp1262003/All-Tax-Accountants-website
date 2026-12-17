@@ -14,7 +14,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata = {
   title: "Reva Accounting and Payroll | UK",
   description: "Professional accounting, tax and payroll support across the UK.",
-  icons: { icon: [] },
+  icons: { icon: "/reva-logo.png" },
 };
 
 export default function RootLayout({ children }) {

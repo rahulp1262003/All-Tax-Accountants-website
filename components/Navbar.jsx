@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -26,10 +27,18 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           href="/"
-          className="min-w-0 max-w-[12rem] sm:max-w-none"
+          className="flex min-w-0 max-w-[13rem] items-center gap-2 sm:max-w-none sm:gap-3"
           onClick={() => setOpen(false)}
         >
-          <span className="block break-words font-serif text-sm font-semibold leading-tight tracking-tight text-fg sm:text-xl">
+          <Image
+            src="/reva-logo.png"
+            alt="Reva Accounting and Payroll logo"
+            width={64}
+            height={64}
+            priority
+            className="h-10 w-10 shrink-0 rounded-full bg-white p-1 object-contain sm:h-12 sm:w-12"
+          />
+          <span className="block min-w-0 break-words font-serif text-sm font-semibold leading-tight tracking-tight text-fg sm:text-xl">
             Reva Accounting & Payroll
           </span>
         </Link>

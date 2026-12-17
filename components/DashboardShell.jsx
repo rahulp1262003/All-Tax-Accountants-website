@@ -49,7 +49,7 @@ export default function DashboardShell({ children }) {
     <div className="min-h-screen bg-bg md:flex">
       {/* Mobile top bar */}
       <div className="flex items-center justify-between border-b border-border bg-card px-4 py-3 md:hidden">
-        <Link href="/" className="font-serif text-base text-fg">All Tax Accountants</Link>
+        <Link href="/" className="font-serif text-base text-fg">Reva Accounting & Payroll</Link>
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
@@ -82,7 +82,7 @@ export default function DashboardShell({ children }) {
             >
               <div className="flex items-center justify-between">
                 <Link href="/" className="font-serif text-lg text-fg" onClick={() => setOpen(false)}>
-                  All Tax Accountants
+                  Reva Accounting & Payroll
                 </Link>
                 <button
                   onClick={() => setOpen(false)}
@@ -107,7 +107,7 @@ export default function DashboardShell({ children }) {
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-border bg-card p-6 md:block">
         <div className="flex items-center justify-between">
-          <Link href="/" className="font-serif text-lg text-fg">All Tax Accountants</Link>
+          <Link href="/" className="font-serif text-lg text-fg">Reva Accounting & Payroll</Link>
         </div>
         <div className="mt-4">
           <ThemeToggle />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Mail, Phone } from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin, Phone } from "lucide-react";
 import toast from "react-hot-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -78,7 +78,7 @@ export default function Home() {
       `How can we help? ${data.get("message") || "Please contact me with a payroll quote."}`,
     ].join("\n");
     setSending(true);
-    window.location.href = `mailto:hello@all-tax.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:contact@revaaccounting.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     toast.success("Your email app is opening with your quote request.");
     form.reset();
     setSending(false);
@@ -295,14 +295,23 @@ export default function Home() {
                 tailored to your business.
               </p>
               <div className="mt-7 space-y-3 text-sm text-muted">
-                <p className="flex items-center gap-3">
+                <a href="mailto:contact@revaaccounting.com" className="flex items-center gap-3 hover:text-brand">
                   <Mail size={17} className="text-brand" />
-                  hello@all-tax.co.uk
-                </p>
-                <p className="flex items-center gap-3">
+                  contact@revaaccounting.com
+                </a>
+                <a href="tel:+447587496649" className="flex items-center gap-3 hover:text-brand">
                   <Phone size={17} className="text-brand" />
-                  01908 000 000
-                </p>
+                  +44 7587 496649
+                </a>
+                <a
+                  href="https://maps.google.com/?q=30+Park+Parade+Centre+Hazlemere+High+Wycombe+HP15+7AA"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-3 hover:text-brand"
+                >
+                  <MapPin size={17} className="mt-0.5 shrink-0 text-brand" />
+                  <span>30 Park Parade Centre, Hazlemere,<br />High Wycombe, HP15 7AA</span>
+                </a>
               </div>
             </div>
             <form
