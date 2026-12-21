@@ -49,6 +49,21 @@ const groups = [
       "New Employer Payroll Setup",
     ],
   },
+  {
+    number: "04",
+    title: "IT services",
+    intro:
+      "Practical technology support to help your business stay connected, secure and productive.",
+    services: [
+      "AI & Automation Solutions",
+      "IT Support & Helpdesk",
+      "Cloud Solutions & Migration",
+      "Web Development & Hosting",
+      "Mobile App Development (IOS & Android)",
+      "Enterprise Software Solutions",
+      "Ongoing IT Maintenance",
+    ],
+  },
 ];
 
 const benefits = [
@@ -113,7 +128,7 @@ export default function Home() {
                   href="#quote"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
                 >
-                  Request a payroll quote <ArrowRight size={16} />
+                  Request a quote <ArrowRight size={16} />
                 </a>
                 <a
                   href="#services"
@@ -146,7 +161,7 @@ export default function Home() {
               company, we can help you stay on top of the details.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 lg:grid-cols-2 xl:grid-cols-4">
             {groups.map((group) => (
               <article
                 key={group.number}
@@ -295,11 +310,17 @@ export default function Home() {
                 tailored to your business.
               </p>
               <div className="mt-7 space-y-3 text-sm text-muted">
-                <a href="mailto:contact@revaaccounting.com" className="flex items-center gap-3 hover:text-brand">
+                <a
+                  href="mailto:contact@revaaccounting.com"
+                  className="flex items-center gap-3 hover:text-brand"
+                >
                   <Mail size={17} className="text-brand" />
                   contact@revaaccounting.com
                 </a>
-                <a href="tel:+447587496649" className="flex items-center gap-3 hover:text-brand">
+                <a
+                  href="tel:+447587496649"
+                  className="flex items-center gap-3 hover:text-brand"
+                >
                   <Phone size={17} className="text-brand" />
                   +44 7587 496649
                 </a>
@@ -310,7 +331,11 @@ export default function Home() {
                   className="flex items-start gap-3 hover:text-brand"
                 >
                   <MapPin size={17} className="mt-0.5 shrink-0 text-brand" />
-                  <span>30 Park Parade Centre, Hazlemere,<br />High Wycombe, HP15 7AA</span>
+                  <span>
+                    30 Park Parade Centre, Hazlemere,
+                    <br />
+                    High Wycombe, HP15 7AA
+                  </span>
                 </a>
               </div>
             </div>

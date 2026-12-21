@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { LayoutDashboard, Upload, Bell, FileText, LogOut, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import CompanyLogo from "./CompanyLogo";
 import api from "@/lib/api";
 
 const links = [
@@ -49,7 +50,7 @@ export default function DashboardShell({ children }) {
     <div className="min-h-screen bg-bg md:flex">
       {/* Mobile top bar */}
       <div className="flex items-center justify-between border-b border-border bg-card px-4 py-3 md:hidden">
-        <Link href="/" className="font-serif text-base text-fg">Reva Accounting & Payroll</Link>
+        <CompanyLogo imageClassName="h-8 w-8" textClassName="text-sm text-fg" />
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
@@ -81,9 +82,11 @@ export default function DashboardShell({ children }) {
               className="fixed inset-y-0 left-0 z-50 w-72 bg-card p-6 shadow-xl md:hidden"
             >
               <div className="flex items-center justify-between">
-                <Link href="/" className="font-serif text-lg text-fg" onClick={() => setOpen(false)}>
-                  Reva Accounting & Payroll
-                </Link>
+                <CompanyLogo
+                  imageClassName="h-10 w-10"
+                  textClassName="text-lg text-fg"
+                  onClick={() => setOpen(false)}
+                />
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
@@ -107,7 +110,7 @@ export default function DashboardShell({ children }) {
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-border bg-card p-6 md:block">
         <div className="flex items-center justify-between">
-          <Link href="/" className="font-serif text-lg text-fg">Reva Accounting & Payroll</Link>
+          <CompanyLogo imageClassName="h-10 w-10" textClassName="text-lg text-fg" />
         </div>
         <div className="mt-4">
           <ThemeToggle />

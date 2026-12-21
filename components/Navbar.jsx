@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import CompanyLogo from "./CompanyLogo";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -25,23 +25,13 @@ export default function Navbar() {
       className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link
-          href="/"
-          className="flex min-w-0 max-w-[13rem] items-center gap-2 sm:max-w-none sm:gap-3"
+        <CompanyLogo
+          className="max-w-[13rem] sm:max-w-none"
+          imageClassName="h-10 w-10 sm:h-12 sm:w-12"
+          textClassName="text-sm text-fg sm:text-xl"
+          priority
           onClick={() => setOpen(false)}
-        >
-          <Image
-            src="/reva-logo.png"
-            alt="Reva Accounting and Payroll logo"
-            width={64}
-            height={64}
-            priority
-            className="h-10 w-10 shrink-0 rounded-full bg-white p-1 object-contain sm:h-12 sm:w-12"
-          />
-          <span className="block min-w-0 break-words font-serif text-sm font-semibold leading-tight tracking-tight text-fg sm:text-xl">
-            Reva Accounting & Payroll
-          </span>
-        </Link>
+        />
 
         <nav className="hidden shrink-0 items-center gap-4 text-xs font-medium text-muted lg:gap-6 lg:text-sm md:flex">
           {navLinks.map((l) => (
