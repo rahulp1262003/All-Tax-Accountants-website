@@ -16,18 +16,18 @@ export default function CompanyLogo({
       aria-label="Reva Accounting and Payroll home"
       className={`flex min-w-0 items-center gap-1 ${className}`}
     >
-      {/* <span
+      <span
         className={`flex shrink-0 items-center justify-center rounded-full bg-white dark:rounded-none dark:bg-transparent ${imageClassName}`}
-      > */}
+      >
         <Image
           src="/reva-logo.png"
           alt="Reva Accounting and Payroll logo"
           width={64}
           height={64}
           priority={priority}
-          className="h-[15%] w-[15%] object-contain object-center"
+          className="h-full w-full object-contain object-center"
         />
-      {/* </span> */}
+      </span>
       {showName && (
         <span
           className={`block min-w-0 break-words font-serif font-semibold leading-tight tracking-tight ${textClassName}`}
