@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -27,14 +26,14 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <CompanyLogo
-          className="gap-3 max-w-[13rem] sm:max-w-none"
+          className="max-w-[11rem] gap-2 sm:max-w-[13rem] sm:gap-3 xl:max-w-none"
           imageClassName="h-10 w-10 sm:h-12 sm:w-12"
           textClassName="text-sm text-fg sm:text-xl"
           priority
           onClick={() => setOpen(false)}
         />
 
-        <nav className="hidden shrink-0 items-center gap-4 text-xs font-medium text-muted lg:gap-6 lg:text-sm md:flex">
+        <nav className="hidden shrink-0 items-center gap-4 text-sm font-medium text-muted xl:flex xl:gap-6">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-brand">
               {l.label}
@@ -42,18 +41,20 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <a
             href="#quote"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
+            className="hidden items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f] lg:inline-flex"
           >
-            Request a quote 
+            Request a quote
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-fg md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg xl:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -67,7 +68,8 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-border bg-bg md:hidden"
+            id="mobile-navigation"
+            className="overflow-hidden border-t border-border bg-bg xl:hidden"
           >
             <nav className="flex flex-col gap-1 px-4 py-4 text-sm font-medium text-muted">
               {navLinks.map((l) => (
@@ -80,15 +82,13 @@ export default function Navbar() {
                   {l.label}
                 </a>
               ))}
-              <div className="mt-2 flex flex-col gap-2 border-t border-border pt-4">
-                <Link
-                  href="/register"
-                  onClick={() => setOpen(false)}
-                  className="rounded-full bg-brand px-4 py-2.5 text-center font-semibold text-white dark:text-[#06110f]"
-                >
-                  Get Started
-                </Link>
-              </div>
+              <a
+                href="#quote"
+                onClick={() => setOpen(false)}
+                className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 py-2.5 text-center font-semibold text-white dark:text-[#06110f]"
+              >
+                Request a quote
+              </a>
             </nav>
           </motion.div>
         )}

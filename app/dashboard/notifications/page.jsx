@@ -28,7 +28,7 @@ export default function NotificationsPage() {
     <DashboardShell>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl text-brand">Notifications</h1>
+          <h1 className="font-heading text-2xl text-brand">Notifications</h1>
           <p className="mt-1 text-sm text-muted">Payment and document updates, as they happen.</p>
         </div>
         <button onClick={markAllRead} className="text-sm font-medium text-brand hover:underline">

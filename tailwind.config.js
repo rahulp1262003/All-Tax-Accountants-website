@@ -5,7 +5,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ["var(--font-serif)", "serif"],
+        heading: ["var(--font-heading)", "sans-serif"],
+        serif: ["var(--font-display)", "serif"],
         sans: ["var(--font-sans)", "sans-serif"],
       },
       colors: {

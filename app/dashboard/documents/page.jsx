@@ -19,7 +19,7 @@ export default function DocumentsPage() {
 
   return (
     <DashboardShell>
-      <h1 className="font-serif text-2xl text-brand">My documents</h1>
+      <h1 className="font-heading text-2xl text-brand">My documents</h1>
       <p className="mt-1 text-sm text-muted">Everything you've sent us, in one place.</p>
 
       <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card">

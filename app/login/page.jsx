@@ -36,7 +36,7 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-sm rounded-lg border border-border bg-card p-8 shadow-sm"
       >
-        <h1 className="font-serif text-2xl text-fg">Client Login</h1>
+        <h1 className="font-heading text-2xl text-fg">Client Login</h1>
         <p className="mt-1 text-sm text-muted">Access your documents and payments.</p>
 
         <div className="mt-6 space-y-4">

@@ -17,7 +17,7 @@ export default function DashboardPage() {
 
   return (
     <DashboardShell>
-      <h1 className="font-serif text-2xl text-brand">
+      <h1 className="font-heading text-2xl text-brand">
         Welcome{user?.name ? `, ${user.name}` : ""}
       </h1>
       <p className="mt-1 text-sm text-muted">Here's what's happening with your account.</p>
@@ -25,15 +25,15 @@ export default function DashboardPage() {
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <div className="rounded-lg border border-border bg-card p-6">
           <p className="text-sm text-muted">Documents uploaded</p>
-          <p className="mt-2 font-serif text-3xl text-brand">{docs.length}</p>
+          <p className="mt-2 font-heading text-3xl text-brand">{docs.length}</p>
         </div>
         <div className="rounded-lg border border-border bg-card p-6">
           <p className="text-sm text-muted">Unread notifications</p>
-          <p className="mt-2 font-serif text-3xl text-brand">{unread}</p>
+          <p className="mt-2 font-heading text-3xl text-brand">{unread}</p>
         </div>
         <div className="rounded-lg border border-border bg-card p-6">
           <p className="text-sm text-muted">Pending review</p>
-          <p className="mt-2 font-serif text-3xl text-brand">
+          <p className="mt-2 font-heading text-3xl text-brand">
             {docs.filter((d) => d.status === "pending-review").length}
           </p>
         </div>

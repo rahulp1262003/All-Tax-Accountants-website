@@ -30,7 +30,7 @@ export default function CompanyLogo({
       </span>
       {showName && (
         <span
-          className={`block min-w-0 break-words font-serif font-semibold leading-tight tracking-tight ${textClassName}`}
+          className={`block min-w-0 break-words font-heading font-semibold leading-tight tracking-tight ${textClassName}`}
         >
           Reva Accounting &amp; Payroll
         </span>

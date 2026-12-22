@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  LoaderCircle,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -84,6 +91,7 @@ const quoteServices = [
 export default function Home() {
   const [sending, setSending] = useState(false);
   const [serviceError, setServiceError] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   async function requestQuote(event) {
     event.preventDefault();
@@ -111,12 +119,19 @@ export default function Home() {
           message: data.get("message"),
         }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to send your request.");
-      toast.success("Your quote request has been sent.");
-      form.reset();
+      const contentType = response.headers.get("content-type") || "";
+      const result = contentType.includes("application/json")
+        ? await response.json()
+        : {
+            error: `The server returned an unexpected response (${response.status}). Please try again or contact us directly.`,
+          };
+      if (!response.ok)
+        throw new Error(result.error || "Unable to send your request.");
+      setSubmitted(true);
     } catch (error) {
-      toast.error(error.message || "Unable to send your request. Please try again.");
+      toast.error(
+        error.message || "Unable to send your request. Please try again.",
+      );
     } finally {
       setSending(false);
     }
@@ -133,7 +148,7 @@ export default function Home() {
               <p className="inline-flex rounded-full bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand shadow-sm dark:bg-black/20">
                 Accounting · Tax · Payroll
               </p>
-              <h1 className="mt-6 font-serif text-4xl leading-tight text-fg sm:text-5xl md:text-6xl">
+              <h1 className="mt-6 font-heading text-4xl leading-tight text-fg sm:text-5xl md:text-6xl">
                 Professional support for your finances and your business.
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
@@ -176,7 +191,7 @@ export default function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
               Our services
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl text-fg sm:text-4xl">
               The right support, all in one place.
             </h2>
             <p className="mt-4 leading-7 text-muted">
@@ -193,7 +208,7 @@ export default function Home() {
                 <span className="font-mono text-xs text-brand">
                   {group.number} / SERVICES
                 </span>
-                <h3 className="mt-4 font-serif text-2xl text-fg">
+                <h3 className="mt-4 font-heading text-2xl text-fg">
                   {group.title}
                 </h3>
                 <p className="mt-3 min-h-[3rem] text-sm leading-6 text-muted">
@@ -232,7 +247,7 @@ export default function Home() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
                 Straightforward payroll
               </p>
-              <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+              <h2 className="mt-3 font-heading text-3xl text-fg sm:text-4xl">
                 Payroll that works around your business.
               </h2>
               <p className="mt-4 leading-7 text-muted">
@@ -295,7 +310,7 @@ export default function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
               Why choose us
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl text-fg sm:text-4xl">
               Good advice. Less to worry about.
             </h2>
             <p className="mt-4 leading-7 text-muted">
@@ -325,7 +340,7 @@ export default function Home() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
                 No obligation quote
               </p>
-              <h2 className="mt-3 font-serif text-3xl text-fg sm:text-4xl">
+              <h2 className="mt-3 font-heading text-3xl text-fg sm:text-4xl">
                 Let’s talk about your payroll.
               </h2>
               <p className="mt-4 leading-7 text-muted">
@@ -362,131 +377,163 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <form
-              onSubmit={requestQuote}
-              className="grid min-w-0 gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:grid-cols-2 sm:p-8"
-            >
-              <label className="text-sm font-medium text-fg">
-                Your name
-                <input
-                  required
-                  name="name"
-                  autoComplete="name"
-                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                  placeholder="Name"
-                />
-              </label>
-              <label className="text-sm font-medium text-fg">
-                Email address
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                  placeholder="you@business.co.uk"
-                />
-              </label>
-              <label className="text-sm font-medium text-fg">
-                Phone number
-                <input
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  pattern="(?:\\+44\\s?(?:\\(0\\)\\s?)?|0)(?:\\d[\\s-]?){9,10}"
-                  title="Enter a valid UK phone number, for example +44 7587 496649 or 07587 496649."
-                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                  placeholder="e.g. +44 7587 496649"  
-                />
-              </label>
-              <label className="text-sm font-medium text-fg">
-                Business name
-                <input
-                  name="business"
-                  autoComplete="organization"
-                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                  placeholder="Optional"
-                />
-              </label>
-              <label className="text-sm font-medium text-fg">
-                Number of employees
-                <select
-                  name="employees"
-                  defaultValue=""
-                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                >
-                  <option value="" disabled>
-                    Select range
-                  </option>
-                  <option>1</option>
-                  <option>2–5</option>
-                  <option>6–10</option>
-                  <option>11–25</option>
-                  <option>26+</option>
-                </select>
-              </label>
-              <label className="text-sm font-medium text-fg">
-                Pay frequency
-                <select
-                  name="frequency"
-                  defaultValue=""
-                  className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                >
-                  <option value="" disabled>
-                    Select frequency
-                  </option>
-                  <option>Weekly</option>
-                  <option>Monthly</option>
-                </select>
-              </label>
-              <fieldset className="min-w-0 sm:col-span-2">
-                <legend className="text-sm font-medium text-fg">
-                  Which services do you need?
-                </legend>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {quoteServices.map((service) => (
-                    <label
-                      key={service}
-                      className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-bg px-3 py-3 text-sm text-fg transition hover:border-brand/50"
-                    >
-                      <input
-                        type="checkbox"
-                        name="services"
-                        value={service}
-                        aria-invalid={serviceError}
-                        onChange={() => setServiceError(false)}
-                        className="h-4 w-4 accent-brand"
-                      />
-                      {service}
-                    </label>
-                  ))}
-                </div>
-                {serviceError && (
-                  <p className="mt-2 text-sm text-red-600" role="alert">
-                    Select at least one service to continue.
-                  </p>
-                )}
-              </fieldset>
-              <label className="text-sm font-medium text-fg sm:col-span-2">
-                Anything else we should know?
-                <textarea
-                  name="message"
-                  rows={3}
-                  className="mt-2 w-full resize-y rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                  placeholder="Tell us what you need help with"
-                />
-              </label>
-              <button
-                disabled={sending}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light disabled:opacity-60 dark:text-[#06110f] sm:col-span-2 sm:justify-self-start"
+            {submitted ? (
+              <motion.div
+                role="status"
+                aria-live="polite"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-brand/30 bg-card p-8 text-center shadow-sm"
               >
-                Submit
-              </button>
-              <p className="text-xs leading-5 text-muted sm:col-span-2">
-                Your request will be emailed directly to our team.
-              </p>
-            </form>
+                <motion.div
+                  initial={{ scale: 0, rotate: -45 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", stiffness: 220, damping: 14 }}
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white dark:text-[#06110f]"
+                >
+                  <Check size={32} strokeWidth={3} />
+                </motion.div>
+                <h3 className="mt-5 font-heading text-2xl text-fg">
+                  Request sent successfully
+                </h3>
+                <p className="mt-2 max-w-md leading-7 text-muted">
+                  Your quote request has been sent. Our team will contact you
+                  shortly.
+                </p>
+              </motion.div>
+            ) : (
+              <form
+                onSubmit={requestQuote}
+                className="grid min-w-0 gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:grid-cols-2 sm:p-8"
+              >
+                <fieldset disabled={sending} className="contents">
+                  <label className="text-sm font-medium text-fg">
+                    Your name
+                    <input
+                      required
+                      name="name"
+                      autoComplete="name"
+                      className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                      placeholder="Name"
+                    />
+                  </label>
+                  <label className="text-sm font-medium text-fg">
+                    Email address
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                      placeholder="you@business.co.uk"
+                    />
+                  </label>
+                  <label className="text-sm font-medium text-fg">
+                    Phone number
+                    <input
+                      name="phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      pattern="(?:[+]44[ ]?(?:[(]0[)][ ]?)?|0)(?:[0-9][ -]?){9,10}"
+                      title="Enter a valid UK phone number, for example +44 9876 543210."
+                      className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                      placeholder="e.g. +44 9876 543210"
+                    />
+                  </label>
+                  <label className="text-sm font-medium text-fg">
+                    Business name
+                    <input
+                      name="business"
+                      autoComplete="organization"
+                      className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                      placeholder="Optional"
+                    />
+                  </label>
+                  <label className="text-sm font-medium text-fg">
+                    Number of employees
+                    <select
+                      name="employees"
+                      defaultValue=""
+                      className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                    >
+                      <option value="" disabled>
+                        Select range
+                      </option>
+                      <option>1</option>
+                      <option>2–5</option>
+                      <option>6–10</option>
+                      <option>11–25</option>
+                      <option>26+</option>
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium text-fg">
+                    Pay frequency
+                    <select
+                      name="frequency"
+                      defaultValue=""
+                      className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                    >
+                      <option value="" disabled>
+                        Select frequency
+                      </option>
+                      <option>Weekly</option>
+                      <option>Monthly</option>
+                    </select>
+                  </label>
+                  <fieldset className="min-w-0 sm:col-span-2">
+                    <legend className="text-sm font-medium text-fg">
+                      Which services do you need?
+                    </legend>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {quoteServices.map((service) => (
+                        <label
+                          key={service}
+                          className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-bg px-3 py-3 text-sm text-fg transition hover:border-brand/50"
+                        >
+                          <input
+                            type="checkbox"
+                            name="services"
+                            value={service}
+                            aria-invalid={serviceError}
+                            onChange={() => setServiceError(false)}
+                            className="h-4 w-4 accent-brand"
+                          />
+                          {service}
+                        </label>
+                      ))}
+                    </div>
+                    {serviceError && (
+                      <p className="mt-2 text-sm text-red-600" role="alert">
+                        Select at least one service to continue.
+                      </p>
+                    )}
+                  </fieldset>
+                  <label className="text-sm font-medium text-fg sm:col-span-2">
+                    Anything else we should know?
+                    <textarea
+                      name="message"
+                      rows={3}
+                      className="mt-2 w-full resize-y rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
+                      placeholder="Tell us what you need help with"
+                    />
+                  </label>
+                </fieldset>
+                <button
+                  disabled={sending}
+                  aria-live="polite"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light disabled:cursor-wait disabled:opacity-60 dark:text-[#06110f] sm:col-span-2 sm:justify-self-start"
+                >
+                  {sending && (
+                    <LoaderCircle size={17} className="animate-spin" />
+                  )}
+                  {sending ? "Submitting…" : "Submit"}
+                </button>
+                <p className="text-xs leading-5 text-muted sm:col-span-2">
+                  Your request will be emailed directly to our team.
+                </p>
+              </form>
+            )}
           </div>
         </section>
       </main>

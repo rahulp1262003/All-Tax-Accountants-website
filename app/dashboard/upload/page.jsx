@@ -51,7 +51,7 @@ export default function UploadPage() {
 
   return (
     <DashboardShell>
-      <h1 className="font-serif text-2xl text-brand">Upload a document</h1>
+      <h1 className="font-heading text-2xl text-brand">Upload a document</h1>
       <p className="mt-1 text-sm text-muted">Bills, receipts or tax documents — PDF, JPG or PNG, up to 10MB.</p>
 
       <form onSubmit={handleSubmit} className="mt-8 max-w-xl space-y-5">

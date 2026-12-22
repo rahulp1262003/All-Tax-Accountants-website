@@ -6,7 +6,7 @@ export default function Footer() {
       id="contact"
       className="border-t border-white/10 bg-brand text-white dark:text-[#06110f]"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 sm:py-14 md:grid-cols-3 md:gap-10">
         <div>
           {/* <CompanyLogo
             className="gap-3"
@@ -18,7 +18,6 @@ export default function Footer() {
             imageClassName="h-10 w-10 sm:h-12 sm:w-12"
             textClassName="text-xl text-white dark:text-[#06110f]"
             priority
-            onClick={() => setOpen(false)}
           />
           <p className="mt-3 text-sm text-white/80 dark:text-[#06110f]/80">
             Professional accounting, tax and payroll support for individuals,
