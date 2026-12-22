@@ -74,29 +74,52 @@ const benefits = [
   "Convenient and efficient accounting and payroll assistance",
 ];
 
+const quoteServices = [
+  "Taxation services",
+  "Accounting & business",
+  "Payroll services",
+  "IT services",
+];
+
 export default function Home() {
   const [sending, setSending] = useState(false);
+  const [serviceError, setServiceError] = useState(false);
 
-  function requestQuote(event) {
+  async function requestQuote(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    const subject = `Payroll quote request from ${data.get("name")}`;
-    const body = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Phone: ${data.get("phone") || "Not provided"}`,
-      `Business: ${data.get("business") || "Not provided"}`,
-      `Number of employees: ${data.get("employees") || "Not provided"}`,
-      `Pay frequency: ${data.get("frequency") || "Not provided"}`,
-      "",
-      `How can we help? ${data.get("message") || "Please contact me with a payroll quote."}`,
-    ].join("\n");
+    const selectedServices = data.getAll("services");
+    if (selectedServices.length === 0) {
+      setServiceError(true);
+      form.querySelector('input[name="services"]')?.focus();
+      return;
+    }
     setSending(true);
-    window.location.href = `mailto:contact@revaaccounting.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    toast.success("Your email app is opening with your quote request.");
-    form.reset();
-    setSending(false);
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          phone: data.get("phone"),
+          business: data.get("business"),
+          employees: data.get("employees"),
+          frequency: data.get("frequency"),
+          services: selectedServices,
+          message: data.get("message"),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to send your request.");
+      toast.success("Your quote request has been sent.");
+      form.reset();
+    } catch (error) {
+      toast.error(error.message || "Unable to send your request. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -369,9 +392,12 @@ export default function Home() {
                 <input
                   name="phone"
                   type="tel"
+                  inputMode="tel"
                   autoComplete="tel"
+                  pattern="(?:\\+44\\s?(?:\\(0\\)\\s?)?|0)(?:\\d[\\s-]?){9,10}"
+                  title="Enter a valid UK phone number, for example +44 7587 496649 or 07587 496649."
                   className="mt-2 w-full rounded-lg border border-border bg-bg px-3 py-3 font-normal outline-none focus:border-brand"
-                  placeholder="Optional"
+                  placeholder="e.g. +44 7587 496649"  
                 />
               </label>
               <label className="text-sm font-medium text-fg">
@@ -411,12 +437,37 @@ export default function Home() {
                     Select frequency
                   </option>
                   <option>Weekly</option>
-                  <option>Fortnightly</option>
-                  <option>Four-weekly</option>
                   <option>Monthly</option>
-                  <option>Not sure yet</option>
                 </select>
               </label>
+              <fieldset className="min-w-0 sm:col-span-2">
+                <legend className="text-sm font-medium text-fg">
+                  Which services do you need?
+                </legend>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {quoteServices.map((service) => (
+                    <label
+                      key={service}
+                      className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-bg px-3 py-3 text-sm text-fg transition hover:border-brand/50"
+                    >
+                      <input
+                        type="checkbox"
+                        name="services"
+                        value={service}
+                        aria-invalid={serviceError}
+                        onChange={() => setServiceError(false)}
+                        className="h-4 w-4 accent-brand"
+                      />
+                      {service}
+                    </label>
+                  ))}
+                </div>
+                {serviceError && (
+                  <p className="mt-2 text-sm text-red-600" role="alert">
+                    Select at least one service to continue.
+                  </p>
+                )}
+              </fieldset>
               <label className="text-sm font-medium text-fg sm:col-span-2">
                 Anything else we should know?
                 <textarea
@@ -430,11 +481,10 @@ export default function Home() {
                 disabled={sending}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-light disabled:opacity-60 dark:text-[#06110f] sm:col-span-2 sm:justify-self-start"
               >
-                Request my quote <ArrowRight size={16} />
+                Submit
               </button>
               <p className="text-xs leading-5 text-muted sm:col-span-2">
-                Submitting opens an email to our team with your details, ready
-                for you to send.
+                Your request will be emailed directly to our team.
               </p>
             </form>
           </div>

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import CompanyLogo from "./CompanyLogo";
+import { ArrowRight } from "lucide-react";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -26,7 +27,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <CompanyLogo
-          className="max-w-[13rem] sm:max-w-none"
+          className="gap-3 max-w-[13rem] sm:max-w-none"
           imageClassName="h-10 w-10 sm:h-12 sm:w-12"
           textClassName="text-sm text-fg sm:text-xl"
           priority
@@ -43,12 +44,12 @@ export default function Navbar() {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <ThemeToggle />
-          <Link
-            href="/register"
-            className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-light lg:block dark:text-[#06110f]"
+          <a
+            href="#quote"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-light dark:text-[#06110f]"
           >
-            Get Started
-          </Link>
+            Request a quote 
+          </a>
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"

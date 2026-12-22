@@ -8,10 +8,17 @@ export default function Footer() {
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <CompanyLogo
-            className="gap-1"
+          {/* <CompanyLogo
+            className="gap-3"
             imageClassName="h-14 w-14 sm:h-14 sm:w-14"
             textClassName="text-xl text-white dark:text-[#06110f]"
+          /> */}
+          <CompanyLogo
+            className="gap-3 max-w-[13rem] sm:max-w-none"
+            imageClassName="h-10 w-10 sm:h-12 sm:w-12"
+            textClassName="text-xl text-white dark:text-[#06110f]"
+            priority
+            onClick={() => setOpen(false)}
           />
           <p className="mt-3 text-sm text-white/80 dark:text-[#06110f]/80">
             Professional accounting, tax and payroll support for individuals,
